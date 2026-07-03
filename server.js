@@ -1,10 +1,13 @@
 const express = require('express');
 const app = express();
 const http = require('http').createServer(app);
-const io = require('socket.io')(http);
+const io = require('socket.io')(http, {
+    cors: { origin: "*" } // Arkadaşların bağlanabilsin diye
+});
 
+// index.html dosyasını ana sayfa olarak gönder
 app.get('/', (req, res) => {
-  res.send('Sunucu çalışıyor!');
+  res.sendFile(__dirname + '/index.html');
 });
 
 io.on('connection', (socket) => {
